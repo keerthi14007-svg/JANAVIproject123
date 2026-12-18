@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student management')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: sidebar('students')}"></div><header th:replace="~{fragments/layout :: topbar('Students')}"></header>
+<main class="main-content"><div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-heading"><div><span class="eyebrow">DIRECTORY</span><h1>Student management</h1><p>Add, update and find students enrolled in your classes.</p></div></div>
+    <section class="content-grid management-grid">
+        <article class="panel form-panel"><div class="panel-heading"><div><h2 th:text="${editing} ? 'Edit student' : 'Add a student'">Add a student</h2><p>Student details and semester information</p></div></div>
+            <form th:action="@{/teacher/students/save}" th:object="${studentForm}" method="post" class="row g-3">
+                <input type="hidden" name="id" th:value="${studentId}">
+                <div class="col-12"><label class="form-label">Full name</label><input class="form-control" th:field="*{name}" required maxlength="100" placeholder="Student's full name"><div class="field-error" th:errors="*{name}"></div></div>
+                <div class="col-12"><label class="form-label">University seat number (USN)</label><input class="form-control text-uppercase" th:field="*{usn}" required pattern="[A-Za-z0-9-]{3,20}" placeholder="1AI23CS001"><div class="field-error" th:errors="*{usn}"></div></div>
+                <div class="col-5"><label class="form-label">Semester</label><select class="form-select" th:field="*{semester}"><option th:each="sem : ${#numbers.sequence(1,8)}" th:value="${sem}" th:text="${sem}"></option></select></div>
+                <div class="col-7"><label class="form-label">Department</label><input class="form-control" th:field="*{department}" required maxlength="80" placeholder="AIML"></div>
+                <div class="col-12 d-flex gap-2"><button class="btn btn-primary" type="submit"><i class="bi bi-check2 me-1"></i><span th:text="${editing} ? 'Save changes' : 'Add student'">Add student</span></button><a th:if="${editing}" class="btn btn-light" th:href="@{/teacher/students}">Cancel</a></div>
+            </form>
+        </article>
+        <article class="panel table-panel"><div class="panel-heading"><div><h2>All students <span class="count-pill" th:text="${#lists.size(students)}">0</span></h2><p>Search by student name or USN</p></div></div>
+            <form th:action="@{/teacher/students}" method="get" class="search-form"><i class="bi bi-search"></i><input name="q" th:value="${query}" class="form-control" placeholder="Search students..."><button class="btn btn-light">Search</button></form>
+            <div class="table-responsive"><table class="table align-middle"><thead><tr><th>STUDENT</th><th>USN</th><th>SEM</th><th>DEPARTMENT</th><th>ACTIONS</th></tr></thead><tbody>
+                <tr th:each="student : ${students}"><td><span class="table-avatar" th:text="${#strings.substring(student.name,0,1)}">A</span><span th:text="${student.name}">Name</span></td><td class="text-muted" th:text="${student.usn}">USN</td><td th:text="${student.semester}">3</td><td th:text="${student.department}">AIML</td><td class="actions-cell"><a class="icon-button" th:href="@{/teacher/students(edit=${student.id})}" title="Edit"><i class="bi bi-pencil"></i></a><form th:action="@{/teacher/students/{id}/delete(id=${student.id})}" method="post" onsubmit="return confirm('Delete this student and their attendance history?')"><button class="icon-button danger" title="Delete"><i class="bi bi-trash3"></i></button></form></td></tr>
+                <tr th:if="${#lists.isEmpty(students)}"><td colspan="5" class="empty-state">No students found. Add your first student.</td></tr>
+            </tbody></table></div>
+        </article>
+    </section>
+</main><div th:replace="~{fragments/layout :: scripts}"></div></body></html>
