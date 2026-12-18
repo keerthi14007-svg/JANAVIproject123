@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Subject management')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: sidebar('subjects')}"></div><header th:replace="~{fragments/layout :: topbar('Subjects')}"></header>
+<main class="main-content"><div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-heading"><div><span class="eyebrow">COURSE CATALOGUE</span><h1>Subject management</h1><p>Organize course subjects and register students into each class.</p></div></div>
+    <section class="content-grid subject-grid">
+        <article class="panel form-panel"><div class="panel-heading"><div><h2>Add a subject</h2><p>Create a subject for this semester</p></div></div>
+            <form th:action="@{/teacher/subjects/save}" th:object="${subjectForm}" method="post" class="row g-3">
+                <div class="col-12"><label class="form-label">Subject name</label><input class="form-control" th:field="*{name}" required maxlength="100" placeholder="Object-Oriented Programming with Java"></div>
+                <div class="col-12"><label class="form-label">Subject code</label><input class="form-control text-uppercase" th:field="*{code}" required maxlength="20" placeholder="BCS302"></div>
+                <div class="col-12"><button class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add subject</button></div>
+            </form>
+            <hr class="my-4">
+            <div class="panel-heading"><div><h2>Assign a student</h2><p>Enroll a student in a subject</p></div></div>
+            <form th:action="@{/teacher/subjects/assign}" method="post" class="row g-3">
+                <div class="col-12"><label class="form-label">Student</label><select class="form-select" name="studentId" required><option value="">Choose student</option><option th:each="student : ${students}" th:value="${student.id}" th:text="${student.name + ' · ' + student.usn}"></option></select></div>
+                <div class="col-12"><label class="form-label">Subject</label><select class="form-select" name="subjectId" required><option value="">Choose subject</option><option th:each="subject : ${subjects}" th:value="${subject.id}" th:text="${subject.code + ' · ' + subject.name}"></option></select></div>
+                <div class="col-12"><button class="btn btn-outline-primary">Assign student</button></div>
+            </form>
+        </article>
+        <article class="panel table-panel"><div class="panel-heading"><div><h2>Subjects <span class="count-pill" th:text="${#lists.size(subjects)}">0</span></h2><p>Subject and enrolment overview</p></div></div>
+            <div class="table-responsive"><table class="table align-middle"><thead><tr><th>CODE</th><th>SUBJECT</th><th>STUDENTS</th><th>ACTION</th></tr></thead><tbody><tr th:each="overview : ${subjects}"><td><span class="subject-code" th:text="${overview.subject.code}">BCS302</span></td><td th:text="${overview.subject.name}">Subject</td><td><span class="count-pill" th:text="${overview.studentCount}">0</span></td><td><form th:action="@{/teacher/subjects/{id}/delete(id=${overview.subject.id})}" method="post" onsubmit="return confirm('Delete this subject and its attendance history?')"><button class="icon-button danger" title="Delete"><i class="bi bi-trash3"></i></button></form></td></tr><tr th:if="${#lists.isEmpty(subjects)}"><td colspan="4" class="empty-state">No subjects created yet.</td></tr></tbody></table></div>
+            <hr class="my-4">
+            <div class="panel-heading"><div><h2>Student enrolments</h2><p>Students currently assigned to each subject</p></div></div>
+            <div class="table-responsive"><table class="table align-middle"><thead><tr><th>STUDENT</th><th>USN</th><th>SUBJECT</th></tr></thead><tbody><tr th:each="assignment : ${assignments}"><td th:text="${assignment.student.name}">Student</td><td th:text="${assignment.student.usn}">USN</td><td><span class="subject-code" th:text="${assignment.subject.code}">BCS302</span><span class="ms-2" th:text="${assignment.subject.name}">Subject</span></td></tr><tr th:if="${#lists.isEmpty(assignments)}"><td colspan="3" class="empty-state">No student-subject assignments yet.</td></tr></tbody></table></div>
+        </article>
+    </section>
+</main><div th:replace="~{fragments/layout :: scripts}"></div></body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign in')}"></head>
+<body class="login-page">
+<main class="login-shell">
+    <section class="login-visual">
+        <a class="brand brand-light" th:href="@{/}"><span class="brand-mark"><i class="bi bi-calendar2-check-fill"></i></span><span>attendly<small>COLLEGE PORTAL</small></span></a>
+        <div class="visual-copy">
+            <span class="eyebrow eyebrow-light">SMARTER ATTENDANCE. BETTER OUTCOMES.</span>
+            <h1>Every class<br>counts.</h1>
+            <p>A clearer view of attendance helps every student stay on track and every teacher stay informed.</p>
+        </div>
+        <div class="visual-note"><i class="bi bi-shield-check"></i> Secure access for teachers and students</div>
+    </section>
+    <section class="login-form-wrap">
+        <div class="login-form">
+            <div class="login-icon"><i class="bi bi-person-lock"></i></div>
+            <span class="eyebrow">WELCOME BACK</span>
+            <h2>Sign in to your account</h2>
+            <p class="muted mb-4">Use your teacher username or student USN.</p>
+            <div th:if="${param.error}" class="alert alert-danger py-2">Username or password is incorrect.</div>
+            <div th:if="${param.logout}" class="alert alert-success py-2">You have been signed out.</div>
+            <form th:action="@{/login}" method="post">
+                <label class="form-label" for="username">Username / USN</label>
+                <div class="input-icon"><i class="bi bi-person"></i><input id="username" name="username" class="form-control" autocomplete="username" required autofocus placeholder="e.g. teacher or 1AI23CS001"></div>
+                <label class="form-label mt-3" for="password">Password</label>
+                <div class="input-icon"><i class="bi bi-lock"></i><input id="password" name="password" type="password" class="form-control" autocomplete="current-password" required placeholder="Enter your password"></div>
+                <button class="btn btn-primary w-100 login-submit mt-4" type="submit">Sign in <i class="bi bi-arrow-right ms-2"></i></button>
+            </form>
+            <div class="login-help"><i class="bi bi-info-circle"></i> Demo access details are available in the project README.</div>
+            <div class="login-footer">STUDENT ATTENDANCE &amp; SHORTAGE ALERT SYSTEM</div>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My profile')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: sidebar('profile')}"></div><header th:replace="~{fragments/layout :: topbar('My profile')}"></header>
+<main class="main-content"><div class="page-heading"><div><span class="eyebrow">ACCOUNT</span><h1>My profile</h1><p>Your account information and access role.</p></div></div>
+    <section class="panel profile-card"><div class="profile-avatar" th:text="${#strings.substring(username,0,1).toUpperCase()}">A</div><div><h2 th:text="${student != null ? student.name : (teacher != null ? teacher.name : username)}">Name</h2><p class="muted" th:text="${username}">username</p><div class="profile-details"><div><small>ROLE</small><strong th:text="${student != null ? 'Student' : 'Teacher'}">Teacher</strong></div><div th:if="${student != null}"><small>USN</small><strong th:text="${student.usn}">USN</strong></div><div th:if="${student != null}"><small>SEMESTER</small><strong th:text="${student.semester}">3</strong></div><div th:if="${student != null}"><small>DEPARTMENT</small><strong th:text="${student.department}">AIML</strong></div><div th:if="${teacher != null}"><small>DEPARTMENT</small><strong th:text="${teacher.department}">Computer Science</strong></div></div></div></section>
+</main><div th:replace="~{fragments/layout :: scripts}"></div></body></html>

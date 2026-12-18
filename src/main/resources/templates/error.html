@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Something went wrong')}"></head>
+<body class="error-page"><main class="error-card"><span class="stat-icon orange"><i class="bi bi-exclamation-triangle-fill"></i></span><h1>We couldn't complete that</h1><p th:text="${message}">Please return to the dashboard and try again.</p><a class="btn btn-primary" th:href="@{/}">Back to dashboard</a></main></body></html>

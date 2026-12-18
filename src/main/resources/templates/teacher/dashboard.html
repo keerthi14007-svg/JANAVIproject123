@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: sidebar('dashboard')}"></div>
+<header th:replace="~{fragments/layout :: topbar('Overview')}"></header>
+<main class="main-content">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="page-heading">
+        <div><span class="eyebrow">TEACHER WORKSPACE</span><h1>Good day, <span th:text="${username}">Teacher</span> <span class="wave">✦</span></h1><p>Here’s what’s happening with attendance today.</p></div>
+        <a class="btn btn-primary" th:href="@{/teacher/attendance}"><i class="bi bi-plus-lg me-2"></i>Mark attendance</a>
+    </div>
+    <section class="stat-grid">
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon blue"><i class="bi bi-people-fill"></i></span><span class="stat-label">Total students</span></div><div class="stat-value" th:text="${studentCount}">0</div><div class="stat-foot">Registered in the system</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon violet"><i class="bi bi-journal-bookmark-fill"></i></span><span class="stat-label">Subjects</span></div><div class="stat-value" th:text="${subjectCount}">0</div><div class="stat-foot">Active course subjects</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon teal"><i class="bi bi-calendar2-check-fill"></i></span><span class="stat-label">Classes conducted</span></div><div class="stat-value" th:text="${classCount}">0</div><div class="stat-foot">Attendance sessions recorded</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon orange"><i class="bi bi-exclamation-triangle-fill"></i></span><span class="stat-label">Students at risk</span></div><div class="stat-value" th:text="${shortageCount}">0</div><div class="stat-foot">Below the 75% threshold</div></article>
+    </section>
+    <section class="content-grid dashboard-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><h2>Attendance overview</h2><p>Average attendance by subject</p></div><span class="live-pill"><i></i> LIVE DATA</span></div><div class="chart-wrap"><canvas id="attendanceChart" aria-label="Average attendance by subject"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h2>Attendance health</h2><p>Across all student-subject records</p></div></div><div class="health-value"><span th:text="${#numbers.formatDecimal(averageAttendance, 1, 1)}">0</span><small>%</small></div><div class="progress health-progress"><div class="progress-bar" role="progressbar" th:style="'width:' + ${averageAttendance} + '%'"></div></div><div class="health-caption"><span>Overall average</span><span>75% target</span></div><a class="text-link mt-4 d-inline-block" th:href="@{/teacher/reports}">View detailed reports <i class="bi bi-arrow-right"></i></a></article>
+    </section>
+    <section class="panel recent-panel"><div class="panel-heading"><div><h2>Recent attendance activity</h2><p>Latest class sessions saved</p></div><a class="text-link" th:href="@{/teacher/attendance}">View all <i class="bi bi-arrow-right"></i></a></div>
+        <div class="table-responsive"><table class="table align-middle"><thead><tr><th>SUBJECT</th><th>CLASS DATE</th><th>MARKED BY</th><th>SESSION</th></tr></thead><tbody><tr th:each="session : ${recentSessions}"><td><span class="subject-code" th:text="${session.subject.code}">BCS302</span><span class="ms-2" th:text="${session.subject.name}">Subject</span></td><td th:text="${#temporals.format(session.sessionDate, 'dd MMM yyyy')}">Date</td><td th:text="${session.markedBy}">Teacher</td><td><span class="badge-soft badge-green">Recorded</span></td></tr><tr th:if="${#lists.isEmpty(recentSessions)}"><td colspan="4" class="empty-state">No attendance sessions have been recorded yet.</td></tr></tbody></table></div>
+    </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script th:inline="javascript">
+const labels = /*[[${chartLabels}]]*/ [];
+const values = /*[[${chartValues}]]*/ [];
+const canvas = document.getElementById('attendanceChart');
+if (canvas) new Chart(canvas, { type: 'bar', data: { labels, datasets: [{ label: 'Attendance %', data: values, backgroundColor: '#4f7df3', borderRadius: 7, maxBarThickness: 42 }] }, options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, ticks: { callback: value => value + '%' }, grid: { color: '#edf1f7' } }, x: { grid: { display: false } } } } });
+</script>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
